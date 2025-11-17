@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Блог Fastsol CRM — Советы по логистике и автоматизации</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .blog-header {
+      padding: 80px 0 60px;
+      background: linear-gradient(180deg, #fff 0%, #faf9f8 50%, #fff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .blog-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(199,101,89,.06) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .blog-header::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(58,107,156,.04) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .blog-header-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .blog-header h1 {
+      font-size: clamp(48px, 6.5vw, 72px);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin: 0 0 16px;
+      background: linear-gradient(135deg, var(--text) 0%, #374151 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .blog-header p {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .blog-search {
+      margin: 48px 0 0;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 280px;
+      max-width: 400px;
+      padding: 12px 20px;
+      border: 1px solid rgba(15,23,42,.12);
+      border-radius: 12px;
+      font-size: 16px;
+      transition: all .3s ease;
+      background: rgba(255,255,255,.8);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(199,101,89,.1);
+    }
+    .search-btn {
+      padding: 11px 28px;
+      font-size: 16px;
+      border-radius: 12px;
+    }
+
+    .blog-filters {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 40px 0 0;
+    }
+    .filter-tag {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 20px;
+      background: rgba(199,101,89,.08);
+      color: var(--text);
+      border: 1px solid rgba(199,101,89,.2);
+      cursor: pointer;
+      transition: all .3s ease;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .filter-tag:hover,
+    .filter-tag.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 32px;
+      margin-top: 60px;
+    }
+    .blog-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #f0f2f5 100%);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.8);
+      overflow: hidden;
+      box-shadow:
+        0 8px 16px rgba(15,23,42,.08),
+        0 4px 8px rgba(15,23,42,.06),
+        0 2px 4px rgba(15,23,42,.04),
+        inset 0 1px 0 rgba(255,255,255,.9),
+        inset 0 -1px 0 rgba(15,23,42,.02);
+      transition: all .4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow:
+        0 30px 60px rgba(15,23,42,.15),
+        0 15px 30px rgba(15,23,42,.1),
+        0 8px 16px rgba(15,23,42,.08),
+        inset 0 1px 0 rgba(255,255,255,.95),
+        0 0 0 1px rgba(199,101,89,.15);
+    }
+    .blog-image {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, rgba(199,101,89,.1), rgba(58,107,156,.08));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      overflow: hidden;
+    }
+    .blog-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .blog-content {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 16px;
+    }
+    .blog-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .blog-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .blog-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      background: rgba(199,101,89,.08);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      width: fit-content;
+    }
+    .blog-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.3;
+      flex: 1;
+    }
+    .blog-excerpt {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+      flex: 1;
+    }
+    .blog-read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all .3s ease;
+      width: fit-content;
+      margin-top: auto;
+    }
+    .blog-read-more:hover {
+      gap: 12px;
+    }
+    .blog-read-more::after {
+      content: '→';
+    }
+
+    .blog-sidebar {
+      padding: 32px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #f0f2f5 100%);
+      border: 1px solid rgba(255,255,255,.8);
+      box-shadow:
+        0 8px 16px rgba(15,23,42,.08),
+        0 4px 8px rgba(15,23,42,.06),
+        0 2px 4px rgba(15,23,42,.04),
+        inset 0 1px 0 rgba(255,255,255,.9),
+        inset 0 -1px 0 rgba(15,23,42,.02);
+      position: sticky;
+      top: 100px;
+    }
+    .blog-sidebar h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 24px;
+      color: var(--text);
+    }
+    .sidebar-item {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(15,23,42,.08);
+    }
+    .sidebar-item:last-child {
+      border-bottom: none;
+    }
+    .sidebar-link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color .3s ease;
+      display: block;
+    }
+    .sidebar-link:hover {
+      color: var(--primary);
+    }
+
+    .blog-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .pagination {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+    .pagination-btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(15,23,42,.02);
+      color: var(--text);
+      cursor: pointer;
+      transition: all .3s ease;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .pagination-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .pagination-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 1024px) {
+      .blog-layout {
+        grid-template-columns: 1fr;
+      }
+      .blog-sidebar {
+        position: static;
+      }
+      .blog-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+    @media (max-width: 768px) {
+      .blog-header {
+        padding: 60px 0 40px;
+      }
+      .blog-header h1 {
+        font-size: clamp(32px, 9vw, 48px);
+      }
+      .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .search-input {
+        min-width: 100%;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-img">
+      <a href="main.html" style="text-decoration:none; display:flex; align-items:center;">
+        <img src="logo-color.svg" alt="Fastsol CRM">
+      </a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="main.html#features" class="nav-link">Возможности</a></li>
+        <li><a href="main.html#pricing" class="nav-link">Тариф</a></li>
+        <li><a href="main.html#testimonials" class="nav-link">Отзывы</a></li>
+        <li><a href="blog.html" class="nav-link" style="color:var(--primary);">Блог</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex; gap:12px; align-items:center;">
+      <a href="login.html" class="nav-link" style="padding:10px 20px; border-radius:10px; transition:all 0.2s ease;">Вход</a>
+      <button class="btn btn-primary">14 дней бесплатно</button>
+    </div>
+  </div>
+</header>
+
+<!-- BLOG HEADER -->
+<section class="blog-header">
+  <div class="container">
+    <div class="blog-header-content">
+      <h1>Блог Fastsol CRM</h1>
+      <p>Советы по оптимизации логистики, автоматизации бизнеса и управлению командой</p>
+      
+      <div class="blog-search">
+        <input type="text" class="search-input" placeholder="Поиск по статьям...">
+        <button class="btn btn-primary search-btn">Поиск</button>
+      </div>
+
+      <div class="blog-filters">
+        <span class="filter-tag active">Все</span>
+        <span class="filter-tag">Логистика</span>
+        <span class="filter-tag">Автоматизация</span>
+        <span class="filter-tag">CRM</span>
+        <span class="filter-tag">Советы</span>
+        <span class="filter-tag">Кейсы</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG CONTENT -->
+<section style="padding: 80px 0;">
+  <div class="container">
+    <div class="blog-layout">
+      <!-- Main Grid -->
+      <div>
+        <div class="blog-grid">
+          <!-- Article 1 -->
+          <article class="blog-card reveal">
+            <div class="blog-image">📦</div>
+            <div class="blog-content">
+              <div class="blog-tag">Логистика</div>
+              <div class="blog-meta">
+                <span class="blog-meta-item">📅 15 ноября 2025</span>
+                <span class="blog-meta-item">⏱ 5 мин чтения</span>
+              </div>
+              <h3 class="blog-title">Как снизить затраты на логистику на 30%</h3>
+              <p class="blog-excerpt">Узнайте, как правильная организация процессов позволяет экономить на доставке и снижать издержки компании.</p>
+              <a href="#" class="blog-read-more">Читать</a>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="blog-card reveal">
+            <div class="blog-image">⚙️</div>
+            <div class="blog-content">
+              <div class="blog-tag">Автоматизация</div>
+              <div class="blog-meta">
+                <span class="blog-meta-item">📅 12 ноября 2025</span>
+                <span class="blog-meta-item">⏱ 7 мин чтения</span>
+              </div>
+              <h3 class="blog-title">Автоматизация документооборота: пошаговая инструкция</h3>
+              <p class="blog-excerpt">Пошаговое руководство по внедрению автоматизации в вашей компании за несколько часов.</p>
+              <a href="#" class="blog-read-more">Читать</a>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="blog-card reveal">
+            <div class="blog-image">📊</div>
+            <div class="blog-content">
+              <div class="blog-tag">CRM</div>
+              <div class="blog-meta">
+                <span class="blog-meta-item">📅 10 ноября 2025</span>
+                <span class="blog-meta-item">⏱ 6 мин чтения</span>
+              </div>
+              <h3 class="blog-title">Топ-5 метрик для отслеживания в CRM системе</h3>
+              <p class="blog-excerpt">Какие ключевые показатели нужно отслеживать, чтобы не упустить важное и контролировать бизнес.</p>
+              <a href="#" class="blog-read-more">Читать</a>
+            </div>
+          </article>
+
+          <!-- Article 4 -->
+          <article class="blog-card reveal">
+            <div class="blog-image">👥</div>
+            <div class="blog-content">
+              <div class="blog-tag">Советы</div>
+              <div class="blog-meta">
+                <span class="blog-meta-item">📅 8 ноября 2025</span>
+                <span class="blog-meta-item">⏱ 4 мин чтения</span>
+              </div>
+              <h3 class="blog-title">Как мотивировать команду к использованию новой CRM</h3>
+              <p class="blog-excerpt">Практические советы по обучению сотрудников и адаптации к новым инструментам без сопротивления.</p>
+              <a href="#" class="blog-read-more">Читать</a>
+            </div>
+          </article>
+
+          <!-- Article 5 -->
+          <article class="blog-card reveal">
+            <div class="blog-image">🚀</div>
+            <div class="blog-content">
+              <div class="blog-tag">Кейсы</div>
+              <div class="blog-meta">
+                <span class="blog-meta-item">📅 5 ноября 2025</span>
+                <span class="blog-meta-item">⏱ 8 мин чтения</span>
+              </div>
+              <h3 class="blog-title">Кейс: как ООО «ТрансЛогистик» увеличила скорость обработки заявок</h3>
+              <p class="blog-excerpt">Реальная история успеха компании, которая смогла обработать в 2 раза больше заявок за счёт автоматизации.</p>
+              <a href="#" class="blog-read-more">Читать</a>
+            </div>
+          </article>
+
+          <!-- Article 6 -->
+          <article class="blog-card reveal">
+            <div class="blog-image">💡</div>
+            <div class="blog-content">
+              <div class="blog-tag">Советы</div>
+              <div class="blog-meta">
+                <span class="blog-meta-item">📅 2 ноября 2025</span>
+                <span class="blog-meta-item">⏱ 5 мин чтения</span>
+              </div>
+              <h3 class="blog-title">Интеграция CRM с 1С: всё что нужно знать</h3>
+              <p class="blog-excerpt">Подробная инструкция по синхронизации Fastsol CRM с вашей бухгалтерской системой 1С.</p>
+              <a href="#" class="blog-read-more">Читать</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="pagination-btn active">1</button>
+          <button class="pagination-btn">2</button>
+          <button class="pagination-btn">3</button>
+          <button class="pagination-btn">→</button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="blog-sidebar">
+        <h3>Популярные статьи</h3>
+        <div class="sidebar-item">
+          <a href="#" class="sidebar-link">Как снизить затраты на логистику</a>
+        </div>
+        <div class="sidebar-item">
+          <a href="#" class="sidebar-link">Автоматизация документооборота</a>
+        </div>
+        <div class="sidebar-item">
+          <a href="#" class="sidebar-link">Топ-5 метрик для CRM</a>
+        </div>
+        <div class="sidebar-item">
+          <a href="#" class="sidebar-link">Интеграция с 1С</a>
+        </div>
+
+        <h3 style="margin-top: 40px;">Категории</h3>
+        <div class="sidebar-item">
+          <a href="#" class="sidebar-link">📦 Логистика</a>
+        </div>
+        <div class="sidebar-item">
+          <a href="#" class="sidebar-link">⚙️ Автоматизация</a>
+        </div>
+        <div class="sidebar-item">
+          <a href="#" class="sidebar-link">📊 CRM</a>
+        </div>
+        <div class="sidebar-item">
+          <a href="#" class="sidebar-link">💡 Советы</a>
+        </div>
+        <div class="sidebar-item">
+          <a href="#" class="sidebar-link">🚀 Кейсы</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section id="cta" style="background: linear-gradient(135deg, rgba(199,101,89,.05) 0%, rgba(58,107,156,.03) 100%);">
+  <div class="container reveal">
+    <div class="cta-wrap">
+      <h2 class="section-title" style="text-align:left;margin-bottom:8px;">Попробуйте Fastsol CRM</h2>
+      <p class="section-subtitle" style="text-align:left;margin-bottom:18px;">Всё, о чём вы читали в блоге, вы сможете применить с нашей системой.</p>
+      <div class="cta-row">
+        <div class="form-group">
+          <label>Имя</label>
+          <input type="text" placeholder="Как к вам обращаться?">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="text" placeholder="+7 (...)">
+        </div>
+        <div class="form-group">
+          <label>Компания</label>
+          <input type="text" placeholder="ООО «...»">
+        </div>
+        <button class="btn btn-primary">Получить демо</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-logo">
+      <img src="logo-color.svg" alt="Fastsol CRM">
+      <p style="color:var(--muted);font-size:13px;">Облачная система для управления логистикой.</p>
+    </div>
+    <div>
+      <div class="footer-title">Разделы</div>
+      <a class="footer-link" href="main.html#features">Возможности</a>
+      <a class="footer-link" href="main.html#pricing">Тариф</a>
+      <a class="footer-link" href="blog.html">Блог</a>
+    </div>
+    <div>
+      <div class="footer-title">Помощь</div>
+      <a class="footer-link" href="#">База знаний</a>
+      <a class="footer-link" href="#">FAQ</a>
+    </div>
+    <div>
+      <div class="footer-title">Контакты</div>
+      <a class="footer-link" href="#">logistic@fastsol.ru</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // анимация появления
+  const reveals = document.querySelectorAll('.reveal');
+  const onScroll = () => {
+    const trigger = window.innerHeight * 0.88;
+    reveals.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < trigger) el.classList.add('visible');
+    });
+  };
+  document.addEventListener('scroll', onScroll);
+  document.addEventListener('DOMContentLoaded', onScroll);
+
+  // фильтрация
+  const filterTags = document.querySelectorAll('.filter-tag');
+  filterTags.forEach(tag => {
+    tag.addEventListener('click', function() {
+      filterTags.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

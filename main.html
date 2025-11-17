@@ -11,17 +11,22 @@
 <header>
   <div class="header-inner">
     <div class="logo-img">
-      <img src="logo-color.svg" alt="Fastsol CRM">
+      <a href="main.html" style="text-decoration:none; display:flex; align-items:center;">
+        <img src="logo-color.svg" alt="Fastsol CRM">
+      </a>
     </div>
     <nav>
       <ul>
-        <li><a href="#features" class="nav-link">Возможности</a></li>
-        <li><a href="#pricing" class="nav-link">Тариф</a></li>
-        <li><a href="#testimonials" class="nav-link">Отзывы</a></li>
-        <li><a href="#cta" class="nav-link">Пробная версия</a></li>
+        <li><a href="#features" class="nav-link" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'}); return false;">Возможности</a></li>
+        <li><a href="#pricing" class="nav-link" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'}); return false;">Тариф</a></li>
+        <li><a href="#testimonials" class="nav-link" onclick="document.getElementById('testimonials').scrollIntoView({behavior:'smooth'}); return false;">Отзывы</a></li>
+        <li><a href="blog.html" class="nav-link">Блог</a></li>
       </ul>
     </nav>
-    <button class="btn btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'});">14 дней бесплатно</button>
+    <div style="display:flex; gap:12px; align-items:center;">
+      <a href="login.html" class="nav-link" style="padding:10px 20px; border-radius:10px; transition:all 0.2s ease;">Вход</a>
+      <button class="btn btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'});">Попробуйте бесплатно</button>
+    </div>
   </div>
 </header>
 
@@ -34,7 +39,7 @@
       <h1 class="hero-title">Управление логистикой</h1>
       <p class="hero-lead">Автоматизируйте работу: документы, контрагенты, отслеживание оплат. Все в одной системе. Работайте из любой точки мира.</p>
       <div class="hero-cta">
-        <button class="btn btn-primary hero-btn-main" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'});">🚀 Получить доступ на 14 дней</button>
+        <button class="btn btn-primary hero-btn-main" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'});">🚀 Получить доступ </button>
         <button class="btn btn-ghost hero-btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'});">Смотреть возможности</button>
       </div>
       <div class="hero-tags">
@@ -83,12 +88,13 @@
 <section id="features">
   <div class="container reveal">
     <h2 class="section-title">Возможности</h2>
-    <p class="section-subtitle">заявки, интеграции, контроль оплат.</p>
+    <p class="section-subtitle">Полная автоматизация всех процессов в вашей компании</p>
     <div class="features-grid">
+      <!-- Первый ряд - основные возможности -->
       <div class="card-3d">
-        <div class="icon-pill">📨</div>
+        <div class="icon-pill">📈</div>
         <h3 style="margin:4px 0 6px;">Заявки</h3>
-        <p class="why-text">экспедирование и перевозка.</p>
+        <p class="why-text">Видеть прибыль по каждому рейсу и зарабатывать больше.</p>
       </div>
       <div class="card-3d">
         <div class="icon-pill blue">🔗</div>
@@ -96,63 +102,56 @@
         <p class="why-text">ATI.su, Movizor, Unisender.</p>
       </div>
       <div class="card-3d">
-        <div class="icon-pill">📦</div>
+        <div class="icon-pill">🧾</div>
         <h3 style="margin:4px 0 6px;">Контроль оплат</h3>
-        <p class="why-text">видно, кто оплатил.</p>
+        <p class="why-text">Работать в системе, где уже 1500+ компаний и более 10к сделок в год.</p>
       </div>
       <div class="card-3d">
-        <div class="icon-pill">👥</div>
+        <div class="icon-pill">⏱</div>
         <h3 style="margin:4px 0 6px;">Контрагенты</h3>
-        <p class="why-text">карточки заказчиков и перевозчиков.</p>
+        <p class="why-text">Сокращать время на оформление заявок и документов в 2 раза.</p>
       </div>
       <div class="card-3d">
-        <div class="icon-pill green">⚙️</div>
+        <div class="icon-pill green">🤝</div>
         <h3 style="margin:4px 0 6px;">Напоминания</h3>
-        <p class="why-text">система сама пишет.</p>
+        <p class="why-text">Получать бесплатную поддержку от менеджера и доступ к базе знаний.</p>
       </div>
       <div class="card-3d">
         <div class="icon-pill blue">☁️</div>
         <h3 style="margin:4px 0 6px;">Облако</h3>
-        <p class="why-text">доступ из любой точки.</p>
+        <p class="why-text">Доступ из любой точки.</p>
       </div>
-    </div>
-  </div>
-</section>
 
-<section id="benefits" style="background:#F4F7F9;">
-  <div class="container reveal">
-    <h2 class="section-title">Мы поможем вам работать более эффективно</h2>
-    <p class="section-subtitle">Полная автоматизация всех процессов в вашей компании</p>
-    <div class="benefits-grid">
-      <div class="benefit-card">
-        <div class="benefit-icon">🎯</div>
-        <h3 class="benefit-title">Понятный интерфейс</h3>
-        <p class="benefit-text">Мы разработали интуитивный и простой интерфейс для оптимизации грузоперевозок, к которому можно легко привыкнуть за минимальное количество времени.</p>
+      <!-- Второй ряд - дополнительные преимущества -->
+      <div class="card-3d">
+        <div class="icon-pill">🎯</div>
+        <h3 style="margin:4px 0 6px;">Понятный интерфейс</h3>
+        <p class="why-text">Интуитивный и простой интерфейс для оптимизации грузоперевозок, к которому можно легко привыкнуть за минимальное время.</p>
       </div>
-      <div class="benefit-card">
-        <div class="benefit-icon">📄</div>
-        <h3 class="benefit-title">Держите документы в порядке</h3>
-        <p class="benefit-text">Программный комплекс экономит ваше время. Внесите данные в систему один раз, загрузите скан подписи, и подписывайте документы в один клик.</p>
+      <div class="card-3d">
+        <div class="icon-pill">📄</div>
+        <h3 style="margin:4px 0 6px;">Документы в порядке</h3>
+        <p class="why-text">Экономьте время. Внесите данные один раз, загрузите скан подписи, и подписывайте документы в один клик.</p>
       </div>
-      <div class="benefit-card">
-        <div class="benefit-icon">📊</div>
-        <h3 class="benefit-title">Внутренняя аналитика</h3>
-        <p class="benefit-text">Отслеживайте продуктивность сотрудников и расходы компании, останавливайте невыгодные сделки. Защитите себя от возможных рисков - CRM подскажет, что контрагент ненадежен.</p>
+      <div class="card-3d">
+        <div class="icon-pill">📊</div>
+        <h3 style="margin:4px 0 6px;">Внутренняя аналитика</h3>
+        <p class="why-text">Отслеживайте продуктивность сотрудников и расходы. CRM подскажет, какой контрагент ненадежен.</p>
       </div>
-      <div class="benefit-card">
-        <div class="benefit-icon">🌍</div>
-        <h3 class="benefit-title">В любой точке планеты</h3>
-        <p class="benefit-text">Ваша команда работает по всему миру? Сохраняйте связь с коллегами вне зависимости от местоположения и выполняйте работы синхронно.</p>
+      <div class="card-3d">
+        <div class="icon-pill">🌍</div>
+        <h3 style="margin:4px 0 6px;">В любой точке планеты</h3>
+        <p class="why-text">Сохраняйте связь с коллегами вне зависимости от местоположения и выполняйте работы синхронно.</p>
       </div>
-      <div class="benefit-card">
-        <div class="benefit-icon">📈</div>
-        <h3 class="benefit-title">Отчётность</h3>
-        <p class="benefit-text">Простая и понятная система отчетов позволяет контролировать затраты, анализировать общее состояние дел, следить за кредиторской и дебиторской задолженностями.</p>
+      <div class="card-3d">
+        <div class="icon-pill">📈</div>
+        <h3 style="margin:4px 0 6px;">Отчётность</h3>
+        <p class="why-text">Простая система отчетов для контроля затрат, анализа состояния дел и кредиторской задолженности.</p>
       </div>
-      <div class="benefit-card">
-        <div class="benefit-icon">🔗</div>
-        <h3 class="benefit-title">Используйте интеграции</h3>
-        <p class="benefit-text">Добавьте интеграции с ведущими участниками логистической отрасли, такими как ATI, Movizor и Почта России, а также 1С, чтобы работать еще эффективнее.</p>
+      <div class="card-3d">
+        <div class="icon-pill">🔗</div>
+        <h3 style="margin:4px 0 6px;">Используйте интеграции</h3>
+        <p class="why-text">Интеграции с ATI, Movizor, Почтой России и 1С для более эффективной работы.</p>
       </div>
     </div>
   </div>
@@ -312,9 +311,9 @@
     </div>
     <div>
       <div class="footer-title">Разделы</div>
-      <a class="footer-link" href="#features">Возможности</a>
-      <a class="footer-link" href="#pricing">Тариф</a>
-      <a class="footer-link" href="#cta">14 дней бесплатно</a>
+      <a class="footer-link" href="main.html#features">Возможности</a>
+      <a class="footer-link" href="main.html#pricing">Тариф</a>
+      <a class="footer-link" href="blog.html">Блог</a>
     </div>
     <div>
       <div class="footer-title">Помощь</div>

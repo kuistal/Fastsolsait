@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Вход в Fastsol CRM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #fff 0%, #faf9f8 50%, #f0f2f5 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      flex-shrink: 0;
+    }
+
+    footer {
+      flex-shrink: 0;
+      margin-top: auto;
+    }
+
+    .login-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .login-container {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #f0f2f5 100%);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.8);
+      box-shadow:
+        0 20px 60px rgba(15,23,42,.15),
+        0 10px 30px rgba(15,23,42,.1),
+        inset 0 1px 0 rgba(255,255,255,.9),
+        inset 0 -1px 0 rgba(15,23,42,.02);
+      padding: 60px 48px;
+      max-width: 420px;
+      width: 100%;
+      animation: slideUp .6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .login-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .login-logo img {
+      height: 48px;
+    }
+
+    .login-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 8px;
+      letter-spacing: -.01em;
+    }
+
+    .login-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(15,23,42,.12);
+      border-radius: 12px;
+      font-size: 16px;
+      background: rgba(255,255,255,.6);
+      transition: all .3s ease;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 0 0 3px rgba(199,101,89,.1);
+    }
+
+    .login-button {
+      width: 100%;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 12px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .login-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(199,101,89,.3);
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .remember-me input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .remember-me label {
+      cursor: pointer;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .forgot-password {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity .3s ease;
+    }
+
+    .forgot-password:hover {
+      opacity: 0.8;
+    }
+
+    .signup-link {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .signup-link a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      transition: opacity .3s ease;
+    }
+
+    .signup-link a:hover {
+      opacity: 0.8;
+    }
+
+    .back-link {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all .3s ease;
+      margin-bottom: 24px;
+      align-self: flex-start;
+    }
+
+    .back-link:hover {
+      gap: 12px;
+    }
+
+    .back-link::before {
+      content: '←';
+    }
+
+    @media (max-width: 640px) {
+      .login-container {
+        padding: 40px 24px;
+      }
+
+      .login-title {
+        font-size: 24px;
+      }
+
+      .back-link {
+        position: static;
+        margin-bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="main.html" class="logo">
+      <img src="logo-color.svg" alt="Fastsol CRM">
+    </a>
+    <nav class="nav-menu">
+      <a href="main.html#features">Возможности</a>
+      <a href="main.html#pricing">Тариф</a>
+      <a href="main.html#testimonials">Отзывы</a>
+      <a href="blog.html">Блог</a>
+    </nav>
+    <div style="display:flex; gap:12px; align-items:center;">
+      <a href="login.html" class="login-link" style="color: var(--primary);">Вход</a>
+      <a href="main.html" class="btn btn-primary">Получить демо</a>
+    </div>
+  </div>
+</header>
+
+<div class="login-wrapper">
+  <a href="main.html" class="back-link">Вернуться на главную</a>
+
+  <div class="login-container">
+  <div class="login-header">
+    <div class="login-logo">
+      <img src="logo-color.svg" alt="Fastsol CRM">
+    </div>
+    <h1 class="login-title">Вход</h1>
+    <p class="login-subtitle">Войдите в вашу систему управления логистикой</p>
+  </div>
+
+  <form>
+    <div class="form-group">
+      <label for="email">Email или телефон</label>
+      <input type="email" id="email" placeholder="you@example.com" required>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Пароль</label>
+      <input type="password" id="password" placeholder="••••••••" required>
+    </div>
+
+    <div class="remember-forgot">
+      <div class="remember-me">
+        <input type="checkbox" id="remember" name="remember">
+        <label for="remember">Запомнить меня</label>
+      </div>
+      <a href="forgot-password.html" class="forgot-password">Забыли пароль?</a>
+    </div>
+
+    <button type="submit" class="btn btn-primary login-button">Войти в систему</button>
+  </form>
+
+  <div class="signup-link">
+    Нет аккаунта? <a href="register.html">Зарегистрируйтесь</a>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-logo">
+      <img src="logo-color.svg" alt="Fastsol CRM">
+      <p style="color:var(--muted);font-size:13px;">Облачная система для управления логистикой.</p>
+    </div>
+    <div>
+      <div class="footer-title">Разделы</div>
+      <a class="footer-link" href="main.html#features">Возможности</a>
+      <a class="footer-link" href="main.html#pricing">Тариф</a>
+      <a class="footer-link" href="blog.html">Блог</a>
+    </div>
+    <div>
+      <div class="footer-title">Помощь</div>
+      <a class="footer-link" href="#">База знаний</a>
+      <a class="footer-link" href="#">FAQ</a>
+    </div>
+    <div>
+      <div class="footer-title">Контакты</div>
+      <a class="footer-link" href="#">logistic@fastsol.ru</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    if (email && password) {
+      // Имитация входа
+      alert('Спасибо за вход!\n\nЭто демо-версия. В реальной системе здесь произойдет аутентификация.');
+      // В реальном приложении здесь происходила бы отправка данных на сервер
+    }
+  });
+</script>
+
+</body>
+</html>
