@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fastsol CRM — программа для логистики транспорта</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-img">
+      <img src="logo-color.svg" alt="Fastsol CRM">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#features" class="nav-link">Возможности</a></li>
+        <li><a href="#pricing" class="nav-link">Тариф</a></li>
+        <li><a href="#testimonials" class="nav-link">Отзывы</a></li>
+        <li><a href="#cta" class="nav-link">Пробная версия</a></li>
+      </ul>
+    </nav>
+    <button class="btn btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'});">14 дней бесплатно</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner reveal">
+      <div class="hero-pill">Программа для управления логистикой транспорта</div>
+      <h1 class="hero-title">Fastsol CRM</h1>
+      <h1 class="hero-title">Управление логистикой</h1>
+      <p class="hero-lead">Автоматизируйте работу: документы, контрагенты, отслеживание оплат. Все в одной системе. Работайте из любой точки мира.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary hero-btn-main" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'});">🚀 Получить доступ на 14 дней</button>
+        <button class="btn btn-ghost hero-btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'});">Смотреть возможности</button>
+      </div>
+      <div class="hero-tags">
+        <span class="hero-tag-pill">✨ Экономия времени до 40%</span>
+        <span class="hero-tag-pill">📊 Полная аналитика</span>
+        <span class="hero-tag-pill">⚡ Без скрытых платежей</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="feature-demo" id="demo">
+  <div class="container">
+    <div class="feature-demo-grid">
+      <div class="feature-tabs">
+        <div class="feature-tabs-title">Разделы</div>
+        <button class="feature-tab active" data-feature="requests">Заявки</button>
+        <button class="feature-tab" data-feature="contractors">Контрагенты</button>
+        <button class="feature-tab" data-feature="dashboard">Дашборд</button>
+        <button class="feature-tab" data-feature="tasks">Задачник</button>
+        <button class="feature-tab" data-feature="reports">Отчёты</button>
+      </div>
+
+      <div class="feature-screens">
+        <div class="feature-monitor">
+          <img src="zaivki.png" alt="Демонстрация на ноутбуке" id="featureMonitor">
+        </div>
+        <div class="feature-phone">
+          <img src="fastsol-screen-1.png" alt="Демонстрация на телефоне" id="featurePhone">
+        </div>
+      </div>
+
+      <div class="feature-description">
+        <div class="feature-pill">Онлайн-демо</div>
+        <h3 id="featureTitle">Заявки</h3>
+        <p id="featureText">Управляйте всеми заявками на одном экране, контролируйте статусы и исполнителей.</p>
+      </div>
+    </div>
+    <div class="feature-demo-cta">
+      <button class="btn btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'});">Получить доступ бесплатно</button>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container reveal">
+    <h2 class="section-title">Возможности</h2>
+    <p class="section-subtitle">заявки, интеграции, контроль оплат.</p>
+    <div class="features-grid">
+      <div class="card-3d">
+        <div class="icon-pill">📨</div>
+        <h3 style="margin:4px 0 6px;">Заявки</h3>
+        <p class="why-text">экспедирование и перевозка.</p>
+      </div>
+      <div class="card-3d">
+        <div class="icon-pill blue">🔗</div>
+        <h3 style="margin:4px 0 6px;">Интеграции</h3>
+        <p class="why-text">ATI.su, Movizor, Unisender.</p>
+      </div>
+      <div class="card-3d">
+        <div class="icon-pill">📦</div>
+        <h3 style="margin:4px 0 6px;">Контроль оплат</h3>
+        <p class="why-text">видно, кто оплатил.</p>
+      </div>
+      <div class="card-3d">
+        <div class="icon-pill">👥</div>
+        <h3 style="margin:4px 0 6px;">Контрагенты</h3>
+        <p class="why-text">карточки заказчиков и перевозчиков.</p>
+      </div>
+      <div class="card-3d">
+        <div class="icon-pill green">⚙️</div>
+        <h3 style="margin:4px 0 6px;">Напоминания</h3>
+        <p class="why-text">система сама пишет.</p>
+      </div>
+      <div class="card-3d">
+        <div class="icon-pill blue">☁️</div>
+        <h3 style="margin:4px 0 6px;">Облако</h3>
+        <p class="why-text">доступ из любой точки.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="benefits" style="background:#F4F7F9;">
+  <div class="container reveal">
+    <h2 class="section-title">Мы поможем вам работать более эффективно</h2>
+    <p class="section-subtitle">Полная автоматизация всех процессов в вашей компании</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">🎯</div>
+        <h3 class="benefit-title">Понятный интерфейс</h3>
+        <p class="benefit-text">Мы разработали интуитивный и простой интерфейс для оптимизации грузоперевозок, к которому можно легко привыкнуть за минимальное количество времени.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📄</div>
+        <h3 class="benefit-title">Держите документы в порядке</h3>
+        <p class="benefit-text">Программный комплекс экономит ваше время. Внесите данные в систему один раз, загрузите скан подписи, и подписывайте документы в один клик.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📊</div>
+        <h3 class="benefit-title">Внутренняя аналитика</h3>
+        <p class="benefit-text">Отслеживайте продуктивность сотрудников и расходы компании, останавливайте невыгодные сделки. Защитите себя от возможных рисков - CRM подскажет, что контрагент ненадежен.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🌍</div>
+        <h3 class="benefit-title">В любой точке планеты</h3>
+        <p class="benefit-text">Ваша команда работает по всему миру? Сохраняйте связь с коллегами вне зависимости от местоположения и выполняйте работы синхронно.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📈</div>
+        <h3 class="benefit-title">Отчётность</h3>
+        <p class="benefit-text">Простая и понятная система отчетов позволяет контролировать затраты, анализировать общее состояние дел, следить за кредиторской и дебиторской задолженностями.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🔗</div>
+        <h3 class="benefit-title">Используйте интеграции</h3>
+        <p class="benefit-text">Добавьте интеграции с ведущими участниками логистической отрасли, такими как ATI, Movizor и Почта России, а также 1С, чтобы работать еще эффективнее.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:#fff;">
+  <div class="container reveal">
+    <h2 class="section-title">Выберите подходящий тарифный план</h2>
+    <p class="section-subtitle">Во все тарифы включено бесплатное обучение ваших сотрудников, персональный менеджер и актуальная база знаний.</p>
+    <div class="pricing-grid-new">
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3 class="pricing-name">LOGISTIC XS</h3>
+          <div class="pricing-features">
+            <p>До 3 человек.</p>
+            <p>Все модули включены.</p>
+            <p>Объем диска 10 Гб.</p>
+          </div>
+        </div>
+        <div class="pricing-price-block">
+          <div class="pricing-price-main">3 392 ₽</div>
+          <div class="pricing-price-period">в месяц</div>
+          <div class="pricing-price-original">3 990 ₽ при оплате за 1 мес.</div>
+          <div class="pricing-savings">Экономия 7 182 ₽ в год</div>
+        </div>
+        <button class="btn btn-primary pricing-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'});">Попробовать бесплатно</button>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3 class="pricing-name">LOGISTIC S</h3>
+          <div class="pricing-features">
+            <p>До 5 человек.</p>
+            <p>Все модули включены.</p>
+            <p>Объем диска 20 Гб.</p>
+          </div>
+        </div>
+        <div class="pricing-price-block">
+          <div class="pricing-price-main">6 792 ₽</div>
+          <div class="pricing-price-period">в месяц</div>
+          <div class="pricing-price-original">7 990 ₽ при оплате за 1 мес.</div>
+          <div class="pricing-savings">Экономия 14 382 ₽ в год</div>
+        </div>
+        <button class="btn btn-primary pricing-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'});">Попробовать бесплатно</button>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3 class="pricing-name">LOGISTIC M</h3>
+          <div class="pricing-features">
+            <p>До 10 человек.</p>
+            <p>Все модули включены.</p>
+            <p>Объем диска 50 Гб.</p>
+          </div>
+        </div>
+        <div class="pricing-price-block">
+          <div class="pricing-price-main">11 892 ₽</div>
+          <div class="pricing-price-period">в месяц</div>
+          <div class="pricing-price-original">13 990 ₽ при оплате за 1 мес.</div>
+          <div class="pricing-savings">Экономия 25 182 ₽ в год</div>
+        </div>
+        <button class="btn btn-primary pricing-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'});">Попробовать бесплатно</button>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3 class="pricing-name">LOGISTIC L</h3>
+          <div class="pricing-features">
+            <p>До 20 человек.</p>
+            <p>Все модули включены.</p>
+            <p>Объем диска 120 Гб.</p>
+          </div>
+        </div>
+        <div class="pricing-price-block">
+          <div class="pricing-price-main">21 242 ₽</div>
+          <div class="pricing-price-period">в месяц</div>
+          <div class="pricing-price-original">24 990 ₽ при оплате за 1 мес.</div>
+          <div class="pricing-savings">Экономия 44 982 ₽ в год</div>
+        </div>
+        <button class="btn btn-primary pricing-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'});">Попробовать бесплатно</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" style="background:#F4F7F9;">
+  <div class="container reveal">
+    <h2 class="section-title">Отзывы клиентов</h2>
+    <p class="section-subtitle">Что говорят о Fastsol CRM наши клиенты.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">АП</div>
+          <div class="testimonial-info">
+            <div class="testimonial-name">Алексей Петров</div>
+            <div class="testimonial-company">ООО «ТрансЛогистик»</div>
+          </div>
+        </div>
+        <div class="testimonial-rating">★★★★★</div>
+        <p class="testimonial-text">Используем Fastsol уже полгода. Система очень удобная, все документы в одном месте. Особенно нравится интеграция с ATI.su — заявки приходят автоматически.</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">МС</div>
+          <div class="testimonial-info">
+            <div class="testimonial-name">Мария Соколова</div>
+            <div class="testimonial-company">ИП Соколова М.В.</div>
+          </div>
+        </div>
+        <div class="testimonial-rating">★★★★★</div>
+        <p class="testimonial-text">Отличная система для контроля оплат. Теперь вижу, кто оплатил, кто нет. Напоминания работают отлично — система сама пишет клиентам о просрочке.</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">ДИ</div>
+          <div class="testimonial-info">
+            <div class="testimonial-name">Дмитрий Иванов</div>
+            <div class="testimonial-company">ООО «Экспресс-Доставка»</div>
+          </div>
+        </div>
+        <div class="testimonial-rating">★★★★★</div>
+        <p class="testimonial-text">Удобная работа с контрагентами. Проверка по ИНН экономит время. Облачный доступ — могу работать из любой точки. Рекомендую!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="container reveal">
+    <div class="cta-wrap">
+      <h2 class="section-title" style="text-align:left;margin-bottom:8px;">Начните бесплатно</h2>
+      <p class="section-subtitle" style="text-align:left;margin-bottom:18px;">14 дней на тест системы.</p>
+      <div class="cta-row">
+        <div class="form-group">
+          <label>Имя</label>
+          <input type="text" placeholder="Как к вам обращаться?">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="text" placeholder="+7 (...)">
+        </div>
+        <div class="form-group">
+          <label>Компания</label>
+          <input type="text" placeholder="ООО «...»">
+        </div>
+        <button class="btn btn-primary">Получить демо</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-logo">
+      <img src="logo-color.svg" alt="Fastsol CRM">
+      <p style="color:var(--muted);font-size:13px;">Облачная система для управления логистикой.</p>
+    </div>
+    <div>
+      <div class="footer-title">Разделы</div>
+      <a class="footer-link" href="#features">Возможности</a>
+      <a class="footer-link" href="#pricing">Тариф</a>
+      <a class="footer-link" href="#cta">14 дней бесплатно</a>
+    </div>
+    <div>
+      <div class="footer-title">Помощь</div>
+      <a class="footer-link" href="#">База знаний</a>
+      <a class="footer-link" href="#">FAQ</a>
+    </div>
+    <div>
+      <div class="footer-title">Контакты</div>
+      <a class="footer-link" href="#">logistic@fastsol.ru</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // анимация появления
+  const reveals = document.querySelectorAll('.reveal');
+  const onScroll = () => {
+    const trigger = window.innerHeight * 0.88;
+    reveals.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < trigger) el.classList.add('visible');
+    });
+  };
+  document.addEventListener('scroll', onScroll);
+  document.addEventListener('DOMContentLoaded', onScroll);
+
+  // карусель (используется, если присутствует экран где показывать слайды)
+  const carousel = document.getElementById('crmCarousel');
+  if (carousel) {
+    const slides = carousel.querySelectorAll('.carousel-slide');
+    const dots = carousel.querySelectorAll('.carousel-dot');
+    const phoneScreen = document.getElementById('phoneScreen');
+    let current = 0;
+
+    const showSlide = (i) => {
+      slides.forEach((s, idx) => {
+        s.classList.toggle('active', idx === i);
+      });
+      dots.forEach((d, idx) => {
+        d.classList.toggle('active', idx === i);
+      });
+      if (phoneScreen) {
+        const bg = slides[i].style.backgroundImage;
+        phoneScreen.style.backgroundImage = bg;
+      }
+      current = i;
+    };
+
+    dots.forEach(d => {
+      d.addEventListener('click', () => {
+        const i = +d.dataset.slide;
+        showSlide(i);
+      });
+    });
+
+    setInterval(() => {
+      let next = current + 1;
+      if (next >= slides.length) next = 0;
+      showSlide(next);
+    }, 4000);
+  }
+
+  // блок демонстрации
+  const featureConfig = {
+    requests: {
+      title: 'Заявки',
+      text: 'Весь поток обращений в одном окне: статусы, исполнители, финансовые показатели.',
+      monitor: 'zaivki.png',
+      phone: 'zaiavkiTel.jpg'
+    },
+    contractors: {
+      title: 'Контрагенты',
+      text: 'Карточки заказчиков и перевозчиков, история договоров и долгов в пару кликов.',
+      monitor: 'konteragent.png',
+      phone: 'zaiavkiTel.jpg'
+    },
+    dashboard: {
+      title: 'Дашборд',
+      text: 'Следите за ключевыми метриками и загрузкой команды на наглядной панели.',
+      monitor: 'dasbort.png',
+      phone: 'dasbortTel.jpg'
+    },
+    tasks: {
+      title: 'Задачник',
+      text: 'Контролируйте выполнение задач, сроки и приоритеты для каждого сотрудника.',
+      monitor: 'zadachi.png',
+      phone: 'dasbortTel.jpg'
+    },
+    reports: {
+      title: 'Отчёты',
+      text: 'Финансовые и операционные отчёты формируются автоматически и доступны онлайн.',
+      monitor: 'delta.png',
+      phone: 'dasbortTel.jpg'
+    }
+  };
+
+  const featureTabs = document.querySelectorAll('.feature-tab');
+  const featureMonitor = document.getElementById('featureMonitor');
+  const featurePhone = document.getElementById('featurePhone');
+  const featureTitle = document.getElementById('featureTitle');
+  const featureText = document.getElementById('featureText');
+  const featureDescription = document.querySelector('.feature-description');
+
+  let featureOrder = Object.keys(featureConfig);
+  let featurePointer = 0;
+  const transitionTargets = [featureMonitor, featurePhone, featureTitle, featureText, featureDescription];
+  const setFeatureContent = (key) => {
+    const data = featureConfig[key];
+    if (!data) return;
+    featureTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.feature === key));
+    if (featureTitle) featureTitle.textContent = data.title;
+    if (featureText) featureText.textContent = data.text;
+    if (featureMonitor) featureMonitor.src = data.monitor;
+    if (featurePhone) featurePhone.src = data.phone;
+    featurePointer = featureOrder.indexOf(key);
+  };
+
+  const activateFeature = (key, isAuto = false) => {
+    // Убираем таймер с предыдущей активной вкладки
+    featureTabs.forEach(tab => {
+      tab.classList.remove('timer-running');
+    });
+    
+    // Добавляем классы для начала перехода
+    transitionTargets.forEach(el => {
+      if (el) {
+        el.classList.add('is-changing');
+        if (isAuto) {
+          el.classList.add('loading');
+        }
+      }
+    });
+    
+    setTimeout(() => {
+      setFeatureContent(key);
+      requestAnimationFrame(() => {
+        transitionTargets.forEach(el => {
+          if (el) {
+            el.classList.remove('is-changing');
+          }
+        });
+        
+        // Запускаем таймер на новой активной вкладке (всегда, чтобы показывать прогресс)
+        const activeTab = document.querySelector(`.feature-tab[data-feature="${key}"]`);
+        if (activeTab) {
+          // Небольшая задержка для синхронизации с анимацией
+          setTimeout(() => {
+            activeTab.classList.add('timer-running');
+          }, 100);
+        }
+      });
+    }, 500);
+    
+    // Убираем loading после завершения анимации заполнения
+    if (isAuto) {
+      setTimeout(() => {
+        transitionTargets.forEach(el => {
+          if (el) {
+            el.classList.remove('loading');
+          }
+        });
+      }, 7000);
+    }
+  };
+
+  featureTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      // При клике сразу переключаем без loading
+      transitionTargets.forEach(el => {
+        if (el) el.classList.remove('loading');
+      });
+      activateFeature(tab.dataset.feature, false);
+    });
+  });
+
+  if (featureTabs.length) {
+    activateFeature(featureOrder[0], false);
+    // Запускаем таймер на первой вкладке
+    setTimeout(() => {
+      const firstTab = document.querySelector(`.feature-tab[data-feature="${featureOrder[0]}"]`);
+      if (firstTab) {
+        firstTab.classList.add('timer-running');
+      }
+    }, 100);
+    
+    setInterval(() => {
+      featurePointer = (featurePointer + 1) % featureOrder.length;
+      activateFeature(featureOrder[featurePointer], true);
+    }, 7000);
+  }
+
+</script>
+
+</body>
+</html>
